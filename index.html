@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Editing API</title>
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="upload-section">
+        <h1>Upload Your Design</h1>
+        <p class="subtitle">We'll check if your file is print-ready</p>
+
+        <!-- ====== Step 1: Select print size ====== -->
+        <div class="product-selector">
+          <label for="productSize">Select Print Size:</label>
+          <!-- Users can choose a size from the dropdown -->
+          <select id="productSize" name="productSize">
+            <option value="small">Small (8" × 10")</option>
+            <option value="medium">Medium (12" × 16")</option>
+            <option value="large">Large (18" × 24")</option>
+            <option value="xlarge">Extra Large (24" × 36")</option>
+          </select>
+        </div>
+
+        <!-- ====== Step 2: Upload Button ====== -->
+        <!-- Clicking this will open the Filestack file picker -->
+        <button id="uploadBtn" class="upload-btn">Choose File to Upload</button>
+
+        <!-- ====== Step 3: Validation Results ====== -->
+        <!-- Once the upload is done, we'll show validation messages here -->
+        <div
+          id="validationResults"
+          class="results-section"
+          style="display: none"
+        >
+          <div id="resultsContent"></div>
+        </div>
+
+        <!-- ====== Step 4: Image Preview ====== -->
+        <!-- This section displays the uploaded image with its details -->
+        <div id="imagePreview" class="preview-section" style="display: none">
+          <h3>Preview</h3>
+          <!-- Uploaded image will be shown here -->
+          <img id="previewImage" src="" alt="Design preview" />
+          <!-- Image details: resolution, size, and print quality -->
+          <div class="image-info">
+            <p>
+              <strong>Dimensions:</strong> <span id="imageDimensions"></span>
+            </p>
+            <p><strong>File Size:</strong> <span id="imageSize"></span></p>
+            <p>
+              <strong>Print Quality:</strong> <span id="printQuality"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Step 5: Add Filestack SDK and Script ====== -->
+    <!-- Filestack SDK lets us upload files and get metadata easily -->
+    <script src="https://static.filestackapi.com/filestack-js/4.x.x/filestack.min.js"></script>
+
+    <!-- Your custom JavaScript for upload + validation -->
+    <script src="script.js"></script>
+  </body>
+</html>
